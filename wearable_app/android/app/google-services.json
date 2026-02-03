@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "521339070957",
+    "firebase_url": "https://wearablesystem-1b7e4-default-rtdb.firebaseio.com",
+    "project_id": "wearablesystem-1b7e4",
+    "storage_bucket": "wearablesystem-1b7e4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:521339070957:android:3f59a1256310afba9f9fe4",
+        "android_client_info": {
+          "package_name": "com.example.wearable_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4XjCRh1TDlqzGhiRUNGSIM_NvDez9-xs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
