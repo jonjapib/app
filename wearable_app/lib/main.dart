@@ -7,6 +7,7 @@ import 'login_screen.dart';
 import 'home_page.dart';
 import 'welcome_page.dart';
 import 'sessions_page.dart';
+import 'ip_config_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,6 +19,13 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  // 🔹 Verifica si hay IP guardada
+  Future<String?> getSavedIp() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('server_ip');
+  }
+
+  // 🔹 Verifica si hay sesión activa
   Future<bool> isLoggedIn() async {
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('token');
@@ -37,20 +45,38 @@ class MyApp extends StatelessWidget {
         '/home': (context) => const HomePage(),
         '/sessions': (context) => const SessionsPage(),
       },
-      home: FutureBuilder<bool>(
-        future: isLoggedIn(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
+      home: FutureBuilder<String?>(
+        future: getSavedIp(),
+        builder: (context, ipSnapshot) {
+          if (ipSnapshot.connectionState == ConnectionState.waiting) {
             return const Scaffold(
               body: Center(child: CircularProgressIndicator()),
             );
-          } else {
-            if (snapshot.data == true) {
-              return const WelcomePage();
-            } else {
-              return const LoginScreen();
-            }
           }
+
+          // ❌ No hay IP → configurar IP
+          if (ipSnapshot.data == null) {
+            return const IpConfigScreen();
+          }
+
+          // ✅ Hay IP → verificar login
+          return FutureBuilder<bool>(
+            future: isLoggedIn(),
+            builder: (context, loginSnapshot) {
+              if (loginSnapshot.connectionState ==
+                  ConnectionState.waiting) {
+                return const Scaffold(
+                  body: Center(child: CircularProgressIndicator()),
+                );
+              }
+
+              if (loginSnapshot.data == true) {
+                return const WelcomePage();
+              } else {
+                return const LoginScreen();
+              }
+            },
+          );
         },
       ),
     );

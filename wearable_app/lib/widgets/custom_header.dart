@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
+
 class CustomHeader extends StatelessWidget {
   final String title;
   final VoidCallback? onBack;
+  final Widget? action;
 
   const CustomHeader({
     Key? key,
     required this.title,
-    this.onBack,  // Si es nulo, no muestra botón atrás
+    this.onBack,
+    this.action,
   }) : super(key: key);
 
   @override
@@ -33,14 +36,16 @@ class CustomHeader extends StatelessWidget {
       child: SafeArea(
         child: Row(
           children: [
+            // ⬅️ Botón atrás
             if (onBack != null)
               IconButton(
                 icon: const Icon(Icons.arrow_back, color: Colors.white),
                 onPressed: onBack,
               )
             else
-              const SizedBox(width: 48), // espacio para balancear sin botón
+              const SizedBox(width: 48),
 
+            // 🏷️ Título
             Expanded(
               child: Center(
                 child: Text(
@@ -54,7 +59,11 @@ class CustomHeader extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(width: 48), // para balancear icono atrás
+            // ⚙️ Acción derecha
+            if (action != null)
+              action!
+            else
+              const SizedBox(width: 48),
           ],
         ),
       ),

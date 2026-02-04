@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:wearable_app/helpers/global_state.dart';
 import 'package:wearable_app/widgets/custom_header.dart';
 import 'dart:async';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SessionsPage extends StatefulWidget {
   const SessionsPage({super.key});
@@ -171,9 +172,11 @@ class _SessionsPageState extends State<SessionsPage> {
         'usuario_id': usuarioId,
         'dispositivo_id': dispositivoId,
       };
-
+      final prefs = await SharedPreferences.getInstance();
+      final serverIp = prefs.getString('server_ip') ?? '192.168.100.11';
       final url = Uri.parse(
-        'http://localhost:8000/api/guardar_sesion_firebase/',
+
+        'http://$serverIp:8000/api/guardar_sesion_firebase/',
         //https://wearable-system-orv7.onrender.com
       );
 
@@ -212,8 +215,11 @@ class _SessionsPageState extends State<SessionsPage> {
 
   Future<int?> _obtenerOCrearDispositivoPorNombre(String deviceName, String token) async {
     try {
+      final prefs = await SharedPreferences.getInstance();
+      final serverIp = prefs.getString('server_ip') ?? '192.168.100.11';
       final url = Uri.parse(
-        'http://localhost:8000/api/dispositivos/?nombre=$deviceName',
+
+        'http://$serverIp :8000/api/dispositivos/?nombre=$deviceName',
         //https://wearable-system-orv7.onrender.com
 
       );
@@ -246,8 +252,10 @@ class _SessionsPageState extends State<SessionsPage> {
   }
 
   Future<int?> _crearDispositivo(String nombre, String token) async {
+    final prefs = await SharedPreferences.getInstance();
+    final serverIp = prefs.getString('server_ip') ?? '192.168.100.11';
     final url = Uri.parse(
-      'http://localhost:8000/api/dispositivos/',
+      'http://$serverIp:8000/api/dispositivos/',
         //https://wearable-system-orv7.onrender.com
 
     );

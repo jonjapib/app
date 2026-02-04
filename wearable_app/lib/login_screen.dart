@@ -33,9 +33,14 @@ class _LoginScreenState extends State<LoginScreen> {
       _isLoading = true;
       _errorMessage = null;
     });
+    // Obtener IP guardada
+
+    final prefs = await SharedPreferences.getInstance();
+    final serverIp = prefs.getString('server_ip') ?? '192.168.100.11';
 
     final url = Uri.parse(
-      'http://localhost:8000/api/token/',
+      'http://$serverIp:8000/api/token/',
+        //http://localhost:8000/api/token/'
       //https://wearable-system-orv7.onrender
     );
 

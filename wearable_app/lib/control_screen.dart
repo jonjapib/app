@@ -12,6 +12,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:wearable_app/helpers/global_state.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum EstadoMedicion {
   desconectado,
@@ -650,9 +651,13 @@ class _ControlScreenState extends State<ControlScreen> {
     final deviceName = widget.device.name;
     final state = GlobalState();
 
+    // Obtener IP guardada
+    final prefs = await SharedPreferences.getInstance();
+    final serverIp = prefs.getString('server_ip') ?? '192.168.100.11';
+
     try {
       final url = Uri.parse(
-        'http://localhost:8000/api/dispositivos/?nombre=$deviceName',
+        'http://$serverIp:8000/api/dispositivos/?nombre=$deviceName',
          // http://localhost:8000
         //https://wearable-system-orv7.onrender.com
         //'http://192.168.100.11:8000/api/dispositivos/?nombre=$deviceName',
@@ -685,8 +690,11 @@ class _ControlScreenState extends State<ControlScreen> {
   }
 
   Future<int?> crearDispositivo(String nombre, String token) async {
+    // Obtener IP guardada
+    final prefs = await SharedPreferences.getInstance();
+    final serverIp = prefs.getString('server_ip') ?? '192.168.100.11';
     final url = Uri.parse(
-      'http://localhost:8000/api/dispositivos/',
+      'http://$serverIp:8000/api/dispositivos/',
       //'http://192.168.100.11:8000/api/dispositivos/',
       //https://wearable-system-deploy2.onrender.com
     );
@@ -1625,9 +1633,12 @@ class _ControlScreenState extends State<ControlScreen> {
       };
 
       print('El payload es: $payload \n');
+      // Obtener IP guardada
+      final prefs = await SharedPreferences.getInstance();
+      final serverIp = prefs.getString('server_ip') ?? '192.168.100.11';
 
       final url = Uri.parse(
-        'http://localhost:8000/api/guardar_sesion_firebase/',
+        'http://$serverIp :8000/api/guardar_sesion_firebase/',
       );
       //https://wearable-system-orv7.onrender.com
 
@@ -1750,9 +1761,10 @@ class _ControlScreenState extends State<ControlScreen> {
         };
 
         print(payload);
-
+        final prefs = await SharedPreferences.getInstance();
+        final serverIp = prefs.getString('server_ip') ?? '192.168.100.11';
         final url = Uri.parse(
-          'http://localhost:8000/api/guardar_sesion_firebase/',
+          'http://$serverIp:8000/api/guardar_sesion_firebase/',
         );
         //https://wearable-system-orv7.onrender.com/api/guardar_sesion_firebase/
         //final url = Uri.parse('http://192.168.100.11:8000/api/guardar_sesion_firebase/');
